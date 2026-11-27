@@ -5,6 +5,8 @@
  * @package HaoHaoMandarin
  */
 
+require_once __DIR__ . '/inc/portfolio.php';
+
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'haohaomandarin', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 	$declarations = array();
@@ -44,6 +46,7 @@ add_action( 'wp_enqueue_scripts', function () {
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'custom-logo', array( 'flex-width' => true, 'flex-height' => true ) );
+	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'align-wide' );
 	add_editor_style( 'style.css' );
@@ -209,7 +212,8 @@ function haohaomandarin_navigation( $location, $instance ) {
 	}
 	echo '<ul class="hh-nav-list">';
 	foreach ( $links as $anchor => $label ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( $anchor ? '/#' . $anchor : '/' ) ), esc_html( $label ) );
+		$url = 'portfolio' === $anchor ? haohaomandarin_portfolio_url() : home_url( $anchor ? '/#' . $anchor : '/' );
+		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
 	}
 	echo '</ul>';
 }
@@ -230,6 +234,9 @@ function haohaomandarin_setup_screen() {
 		<?php if ( isset( $_GET['setup_error'] ) ) : ?>
 			<div class="notice notice-error"><p>The starter page could not be created.</p></div>
 		<?php endif; ?>
+		<?php if ( isset( $_GET['portfolio_error'] ) ) : ?>
+			<div class="notice notice-error"><p><?php esc_html_e( 'The portfolio page could not be created.', 'haohaomandarin' ); ?></p></div>
+		<?php endif; ?>
 		<?php if ( $starter && 'trash' !== $starter->post_status ) : ?>
 			<p><a href="<?php echo esc_url( get_edit_post_link( $starter->ID, 'raw' ) ); ?>">Edit the starter page</a></p>
 		<?php endif; ?>
@@ -239,11 +246,23 @@ function haohaomandarin_setup_screen() {
 			<?php wp_nonce_field( 'haohaomandarin_setup' ); ?>
 			<?php submit_button( 'Set up homepage' ); ?>
 		</form>
+		<h2><?php esc_html_e( 'Portfolio', 'haohaomandarin' ); ?></h2>
+		<p><?php esc_html_e( 'Create or open the editable page that lists your published projects.', 'haohaomandarin' ); ?></p>
+		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+			<input type="hidden" name="action" value="haohaomandarin_setup_portfolio">
+			<?php wp_nonce_field( 'haohaomandarin_setup_portfolio' ); ?>
+			<?php submit_button( __( 'Set up Portfolio', 'haohaomandarin' ), 'secondary' ); ?>
+		</form>
 	</div>
 	<?php
 }
 
 function haohaomandarin_setup_homepage() {
+	$portfolio = haohaomandarin_setup_portfolio_page();
+	if ( is_wp_error( $portfolio ) ) {
+		return $portfolio;
+	}
+
 	$starter = get_post( (int) get_option( 'haohaomandarin_starter_page' ) );
 	if ( $starter && 'page' === $starter->post_type && 'publish' === $starter->post_status ) {
 		$page_id = $starter->ID;

@@ -1,7 +1,7 @@
 /*
 Theme Name: HaoHaoMandarin
 Description: A dark, editable classic theme for a digital agency landing page.
-Version: 1.2.0
+Version: 1.4.1
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: haohaomandarin
@@ -112,10 +112,112 @@ body.hh-site {
 .hh-footer a.hh-footer-cta { color: var(--hh-footer-quote-color, var(--wp--preset--color--accent)); }
 .hh-footer-inner { grid-template-columns: 1.5fr 1fr 1fr; }
 .hh-footer h2 { font: 700 .875rem var(--wp--preset--font-family--technical); text-transform: uppercase; color: var(--wp--preset--color--accent); }
-.hh-portfolio .hh-card { padding: 0; overflow: hidden; }
-.hh-portfolio .hh-card > :not(figure) { margin-inline: 16px; }
-.hh-portfolio figure { margin: 0 0 14px; }
-.hh-portfolio img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.hh-project-grid.wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+}
+.hh-project-grid.wp-block-post-template > li {
+  min-width: 0;
+  margin: 0;
+  padding-block-end: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hh-line);
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--hh-glow), transparent 85%), var(--wp--preset--color--surface);
+}
+.hh-project-grid > li > :not(figure) { margin-inline: 16px; }
+.hh-project-grid .wp-block-post-featured-image { margin: 0; }
+.hh-project-grid .wp-block-post-featured-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.hh-project-grid .wp-block-post-title { margin-block: 14px 6px; font-size: 1.12rem; overflow-wrap: anywhere; }
+.hh-project-grid .wp-block-post-title a { color: inherit; text-decoration: none; }
+.hh-project-grid .wp-block-post-title a:hover { text-decoration: underline; }
+.hh-project-grid .wp-block-post-excerpt { margin-block: 0; color: var(--wp--preset--color--muted); }
+.hh-portfolio .hh-portfolio-all {
+  margin-block: clamp(1.5rem, 3vw, 2.25rem) 0;
+  text-align: center;
+}
+.hh-portfolio-all > a { display: inline-block; }
+.hh-portfolio .wp-block-query-no-results { text-align: center; }
+.hh-work-page {
+  padding: clamp(48px, 8vw, 112px) clamp(20px, 4vw, 64px) clamp(56px, 8vw, 112px);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--background) 32%, transparent) 44%, var(--wp--preset--color--background)),
+    url("assets/hero-grid.webp");
+  background-size: 100% clamp(280px, 44vw, 560px), 100% clamp(280px, 44vw, 560px);
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+.hh-work-inner { max-width: 1180px; margin-inline: auto; }
+.hh-work-heading h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  letter-spacing: -.065em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.hh-work-heading::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-block-start: 20px;
+  background: linear-gradient(90deg, var(--wp--preset--color--accent), var(--wp--preset--color--cyan));
+}
+.hh-work-list .hh-work-heading { text-align: center; }
+.hh-work-list .hh-work-heading::after { margin-inline: auto; }
+.hh-work-list-content > :first-child:is(p, .hh-intro) {
+  max-width: 58ch;
+  margin: 18px auto 0;
+  color: var(--wp--preset--color--muted);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  text-align: center;
+}
+.hh-work-list-content > .wp-block-query { margin-block-start: clamp(28px, 6vw, 68px); }
+.hh-work-list .hh-project-grid { gap: clamp(14px, 2.2vw, 28px); }
+.hh-work-list .hh-project-grid > li { padding-block-end: 22px; border-radius: 14px; }
+.hh-work-list .hh-project-grid > li:focus-within,
+.hh-work-list .hh-project-grid > li:hover { border-color: var(--wp--preset--color--cyan); }
+.hh-work-list .hh-project-grid > li > :not(figure) { margin-inline: clamp(16px, 2vw, 24px); }
+.hh-work-list .hh-project-grid .wp-block-post-title { margin-block: 18px 8px; font-size: clamp(1.15rem, 2.1vw, 1.5rem); }
+.hh-work-list .wp-block-query-pagination { margin-block-start: 32px; }
+.hh-work-list .wp-block-query-pagination-numbers > * { margin-inline: .25rem; }
+.hh-work-list .wp-block-query-pagination-numbers .current { color: var(--wp--preset--color--foreground); font-weight: 750; }
+.hh-work-back {
+  display: inline-block;
+  margin-block-end: 20px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--hh-line);
+  border-radius: 5px;
+  background: var(--wp--preset--color--surface);
+  font: 700 .875rem/1.4 var(--wp--preset--font-family--technical);
+  text-decoration: none;
+}
+.hh-work-back:hover { border-color: var(--wp--preset--color--accent); }
+.hh-project-cover {
+  margin: clamp(24px, 5vw, 52px) 0 0;
+  padding: clamp(5px, 1.2vw, 14px);
+  overflow: hidden;
+  border: 1px solid var(--hh-line);
+  border-radius: 14px;
+  background: linear-gradient(150deg, var(--hh-glow), transparent 80%), var(--wp--preset--color--surface);
+}
+.hh-project-cover img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.hh-project-content {
+  margin-block-start: clamp(22px, 4vw, 44px);
+  padding: clamp(18px, 4vw, 46px);
+  border: 1px solid var(--hh-line);
+  border-radius: 14px;
+  background: var(--wp--preset--color--surface);
+}
+.hh-project-content > :first-child { margin-block-start: 0; }
+.hh-project-content > :last-child { margin-block-end: 0; }
 :where(a, button, input, textarea, select):focus-visible { outline: 2px solid var(--wp--preset--color--cyan); outline-offset: 4px; }
 @media (max-width: 1100px) {
   .hh-grid-six, .hh-grid-five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -123,9 +225,11 @@ body.hh-site {
 @media (max-width: 760px) {
   .hh-hero-inner, .hh-about-inner { grid-template-columns: minmax(0, 1fr); }
   .hh-grid-six, .hh-grid-five, .hh-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hh-project-grid.wp-block-post-template { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .hh-grid-two, .hh-footer-inner { grid-template-columns: minmax(0, 1fr); }
+  .hh-project-grid.wp-block-post-template { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 820px) {

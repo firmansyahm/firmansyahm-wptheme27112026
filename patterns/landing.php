@@ -438,49 +438,10 @@ $asset_url = static function ( $filename ) {
 <!-- wp:paragraph {"className":"hh-intro","align":"center"} -->
 <p class="has-text-align-center hh-intro">Concepts that illustrate what each type of build can include.</p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-three"} -->
-<div class="wp-block-group hh-grid hh-grid-three">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $asset_url( 'portfolio-analytics.webp' ); ?>" alt="Illustration of a blue analytics dashboard"/></figure>
-<!-- /wp:image -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Analytics Dashboard</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Charts and reporting for operational teams.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $asset_url( 'portfolio-store.webp' ); ?>" alt="Illustration of a modern online store"/></figure>
-<!-- /wp:image -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Online Storefront</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Product discovery, cart and checkout.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo $asset_url( 'portfolio-workflow.webp' ); ?>" alt="Illustration of a digital workflow interface"/></figure>
-<!-- /wp:image -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Workflow Portal</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>A shared interface for tracking work and approvals.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
+<?php echo haohaomandarin_portfolio_grid(); ?>
+<!-- wp:shortcode -->
+[haohaomandarin_portfolio_link]
+<!-- /wp:shortcode -->
 </div>
 <!-- /wp:group -->
 </section>
