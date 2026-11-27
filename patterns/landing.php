@@ -84,88 +84,9 @@ $asset_url = static function ( $filename ) {
 <!-- wp:paragraph {"className":"hh-intro","align":"center"} -->
 <p class="has-text-align-center hh-intro">From strategy and design to development, deployment and support.</p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-six"} -->
-<div class="wp-block-group hh-grid hh-grid-six">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◇</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Web Development</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Responsive marketing sites and content platforms.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◫</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">E-commerce</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Online stores, catalogs and checkout flows.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▣</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Web Applications</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Custom dashboards, integrations and workflows.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">✦</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">UI/UX Design</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Prototypes, interface design and design systems.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">↗</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Launch & SEO</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Deployment and on-page search foundations.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◎</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Support</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Maintenance and improvements after launch.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
+<!-- wp:shortcode -->
+[haohaomandarin_services]
+<!-- /wp:shortcode -->
 </div>
 <!-- /wp:group -->
 </section>

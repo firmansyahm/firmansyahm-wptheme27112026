@@ -120,7 +120,7 @@ function haohaomandarin_portfolio_url() {
 add_filter( 'page_template', function ( $template ) {
 	$page_id = (int) get_option( 'haohaomandarin_portfolio_page' );
 	if ( $page_id && is_page( $page_id ) && ! get_page_template_slug( $page_id ) ) {
-		return get_theme_file_path( 'template-portfolio.php' );
+		return get_theme_file_path( 'template-listing.php' );
 	}
 	return $template;
 } );

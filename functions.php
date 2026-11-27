@@ -6,6 +6,7 @@
  */
 
 require_once __DIR__ . '/inc/portfolio.php';
+require_once __DIR__ . '/inc/services.php';
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'haohaomandarin', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
@@ -213,6 +214,9 @@ function haohaomandarin_navigation( $location, $instance ) {
 	echo '<ul class="hh-nav-list">';
 	foreach ( $links as $anchor => $label ) {
 		$url = 'portfolio' === $anchor ? haohaomandarin_portfolio_url() : home_url( $anchor ? '/#' . $anchor : '/' );
+		if ( 'services' === $anchor ) {
+			$url = haohaomandarin_services_url();
+		}
 		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
 	}
 	echo '</ul>';
@@ -237,6 +241,9 @@ function haohaomandarin_setup_screen() {
 		<?php if ( isset( $_GET['portfolio_error'] ) ) : ?>
 			<div class="notice notice-error"><p><?php esc_html_e( 'The portfolio page could not be created.', 'haohaomandarin' ); ?></p></div>
 		<?php endif; ?>
+		<?php if ( isset( $_GET['services_error'] ) ) : ?>
+			<div class="notice notice-error"><p><?php esc_html_e( 'The services page could not be created.', 'haohaomandarin' ); ?></p></div>
+		<?php endif; ?>
 		<?php if ( $starter && 'trash' !== $starter->post_status ) : ?>
 			<p><a href="<?php echo esc_url( get_edit_post_link( $starter->ID, 'raw' ) ); ?>">Edit the starter page</a></p>
 		<?php endif; ?>
@@ -253,6 +260,13 @@ function haohaomandarin_setup_screen() {
 			<?php wp_nonce_field( 'haohaomandarin_setup_portfolio' ); ?>
 			<?php submit_button( __( 'Set up Portfolio', 'haohaomandarin' ), 'secondary' ); ?>
 		</form>
+		<h2><?php esc_html_e( 'Services', 'haohaomandarin' ); ?></h2>
+		<p><?php esc_html_e( 'Create or open the editable page that lists your published services.', 'haohaomandarin' ); ?></p>
+		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+			<input type="hidden" name="action" value="haohaomandarin_setup_services">
+			<?php wp_nonce_field( 'haohaomandarin_setup_services' ); ?>
+			<?php submit_button( __( 'Set up Services', 'haohaomandarin' ), 'secondary' ); ?>
+		</form>
 	</div>
 	<?php
 }
@@ -261,6 +275,10 @@ function haohaomandarin_setup_homepage() {
 	$portfolio = haohaomandarin_setup_portfolio_page();
 	if ( is_wp_error( $portfolio ) ) {
 		return $portfolio;
+	}
+	$services = haohaomandarin_setup_services_page();
+	if ( is_wp_error( $services ) ) {
+		return $services;
 	}
 
 	$starter = get_post( (int) get_option( 'haohaomandarin_starter_page' ) );
