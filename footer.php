@@ -1,3 +1,4 @@
+<?php $footer = haohaomandarin_chrome_values( 'footer' ); ?>
 <footer class="hh-footer">
 	<div class="hh-footer-inner">
 		<div>
@@ -7,13 +8,19 @@
 			<?php endif; ?>
 		</div>
 		<nav aria-label="<?php esc_attr_e( 'Footer menu', 'haohaomandarin' ); ?>">
-			<h2><?php esc_html_e( 'Explore', 'haohaomandarin' ); ?></h2>
+			<?php if ( '' !== $footer['menu_heading'] ) : ?>
+				<h2><?php echo esc_html( $footer['menu_heading'] ); ?></h2>
+			<?php endif; ?>
 			<?php haohaomandarin_navigation( 'footer', 'hh-footer-menu' ); ?>
 		</nav>
-		<div>
-			<h2><?php esc_html_e( 'Work with us', 'haohaomandarin' ); ?></h2>
-			<a href="<?php echo esc_url( home_url( '/#quote' ) ); ?>"><?php esc_html_e( 'Request a quote', 'haohaomandarin' ); ?></a>
-		</div>
+		<?php if ( $footer['quote_heading'] || ( $footer['quote_label'] && $footer['quote_url'] ) ) : ?>
+			<div>
+				<?php if ( '' !== $footer['quote_heading'] ) : ?>
+					<h2><?php echo esc_html( $footer['quote_heading'] ); ?></h2>
+				<?php endif; ?>
+				<?php haohaomandarin_quote_link( $footer['quote_label'], $footer['quote_url'], 'hh-footer-cta' ); ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </footer>
 <?php wp_footer(); ?>

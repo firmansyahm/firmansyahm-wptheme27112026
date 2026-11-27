@@ -1,7 +1,7 @@
 /*
 Theme Name: HaoHaoMandarin
 Description: A dark, editable classic theme for a digital agency landing page.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: haohaomandarin
@@ -34,7 +34,16 @@ body.hh-site {
 .hh-nav-list a { color: inherit; }
 .hh-nav-list a:hover { text-decoration: underline; }
 .hh-nav-wrap { font: 700 .875rem var(--wp--preset--font-family--technical); }
-.hh-nav-wrap a.hh-nav-cta { display: inline-block; padding: .55rem .85rem; color: #081008; background: var(--wp--preset--color--accent); border-radius: 5px; white-space: nowrap; }
+.hh-nav-wrap a.hh-nav-cta {
+  display: inline-block;
+  padding: .55rem .85rem;
+  color: var(--hh-header-quote-text, #081008);
+  background-color: var(--hh-header-quote-color, var(--wp--preset--color--accent));
+  border-radius: 5px;
+  max-inline-size: 22ch;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
 .hh-menu-small { display: none; }
 .hh-menu-small summary { cursor: pointer; }
 .hh-footer .hh-nav-list { display: grid; gap: .25rem; }
@@ -42,7 +51,13 @@ body.hh-site {
 .hh-skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 
 .hh-header, .hh-footer, .hh-section, .hh-hero { padding-inline: clamp(20px, 4vw, 64px); }
-.hh-header { padding-block: 18px; border-bottom: 1px solid var(--hh-line); }
+.hh-header {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--hh-line);
+  background-color: var(--hh-header-background, transparent);
+  background-image: var(--hh-header-background-image, none);
+}
+.hh-header, .hh-footer { background-position: center; background-repeat: no-repeat; background-size: cover; }
 .hh-header a, .hh-footer a { text-decoration: none; }
 .hh-hero {
   padding-block: clamp(50px, 7vw, 105px);
@@ -88,7 +103,13 @@ body.hh-site {
 .hh-form button { border: 0; cursor: pointer; justify-self: start; }
 .hh-form-trap { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .hh-form-status { color: var(--wp--preset--color--accent); }
-.hh-footer { border-top: 1px solid var(--hh-line); padding-block: 42px; }
+.hh-footer {
+  border-top: 1px solid var(--hh-line);
+  padding-block: 42px;
+  background-color: var(--hh-footer-background, transparent);
+  background-image: var(--hh-footer-background-image, none);
+}
+.hh-footer a.hh-footer-cta { color: var(--hh-footer-quote-color, var(--wp--preset--color--accent)); }
 .hh-footer-inner { grid-template-columns: 1.5fr 1fr 1fr; }
 .hh-footer h2 { font: 700 .875rem var(--wp--preset--font-family--technical); text-transform: uppercase; color: var(--wp--preset--color--accent); }
 .hh-portfolio .hh-card { padding: 0; overflow: hidden; }

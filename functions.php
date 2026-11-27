@@ -19,6 +19,25 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( isset( $fonts[ $font ] ) ) {
 		$declarations[] = '--hh-body-font:' . $fonts[ $font ];
 	}
+	foreach ( haohaomandarin_chrome_settings() as $section => $settings ) {
+		foreach ( $settings as $key => list( , $type ) ) {
+			$property = '--hh-' . str_replace( '_', '-', $section . '_' . $key );
+			$value    = get_theme_mod( 'hh_' . $section . '_' . $key, '' );
+
+			if ( 'color' === $type ) {
+				$color = sanitize_hex_color( $value );
+				if ( $color ) {
+					$declarations[] = $property . ':' . $color;
+				}
+			} elseif ( 'image' === $type && absint( $value ) ) {
+				$url = wp_get_attachment_image_url( absint( $value ), 'full' );
+				if ( $url ) {
+					$url = str_replace( array( '"', '\\', '<', '>' ), array( '%22', '%5C', '%3C', '%3E' ), sanitize_url( $url ) );
+					$declarations[] = $property . ':url("' . $url . '")';
+				}
+			}
+		}
+	}
 	wp_add_inline_style( 'haohaomandarin', 'body.hh-site{' . implode( ';', $declarations ) . '}' );
 } );
 
@@ -83,6 +102,88 @@ add_action( 'customize_register', function ( $customizer ) {
 		),
 	) );
 } );
+
+function haohaomandarin_chrome_settings() {
+	return array(
+		'header' => array(
+			'background'       => array( __( 'Background color', 'haohaomandarin' ), 'color', '' ),
+			'background_image' => array( __( 'Background image', 'haohaomandarin' ), 'image', 0 ),
+			'quote_label'      => array( __( 'Quote button label', 'haohaomandarin' ), 'text', __( 'Get a quote', 'haohaomandarin' ) ),
+			'quote_url'        => array( __( 'Quote button link', 'haohaomandarin' ), 'link', home_url( '/#quote' ) ),
+			'quote_color'      => array( __( 'Quote button background color', 'haohaomandarin' ), 'color', '' ),
+			'quote_text'       => array( __( 'Quote button text color', 'haohaomandarin' ), 'color', '' ),
+		),
+		'footer' => array(
+			'background'       => array( __( 'Background color', 'haohaomandarin' ), 'color', '' ),
+			'background_image' => array( __( 'Background image', 'haohaomandarin' ), 'image', 0 ),
+			'menu_heading'     => array( __( 'Footer menu heading', 'haohaomandarin' ), 'text', __( 'Explore', 'haohaomandarin' ) ),
+			'quote_heading'    => array( __( 'Quote section heading', 'haohaomandarin' ), 'text', __( 'Work with us', 'haohaomandarin' ) ),
+			'quote_label'      => array( __( 'Quote link label', 'haohaomandarin' ), 'text', __( 'Request a quote', 'haohaomandarin' ) ),
+			'quote_url'        => array( __( 'Quote link destination', 'haohaomandarin' ), 'link', home_url( '/#quote' ) ),
+			'quote_color'      => array( __( 'Quote link color', 'haohaomandarin' ), 'color', '' ),
+		),
+	);
+}
+
+function haohaomandarin_chrome_values( $section ) {
+	$values = array();
+	foreach ( haohaomandarin_chrome_settings()[ $section ] as $key => list( , , $default ) ) {
+		$values[ $key ] = get_theme_mod( 'hh_' . $section . '_' . $key, $default );
+	}
+	return $values;
+}
+
+add_action( 'customize_register', function ( $customizer ) {
+	$sections = array(
+		'header' => __( 'Header', 'haohaomandarin' ),
+		'footer' => __( 'Footer', 'haohaomandarin' ),
+	);
+	$sanitizers = array(
+		'color' => 'sanitize_hex_color',
+		'image' => 'absint',
+		'link'  => static function ( $value ) {
+			return is_string( $value ) ? sanitize_url( $value ) : '';
+		},
+		'text'  => 'sanitize_text_field',
+	);
+
+	foreach ( haohaomandarin_chrome_settings() as $section => $settings ) {
+		$section_id = 'hh_' . $section;
+		$customizer->add_section( $section_id, array(
+			'title'    => $sections[ $section ],
+			'priority' => 40,
+		) );
+
+		foreach ( $settings as $key => list( $label, $type, $default ) ) {
+			$id = $section_id . '_' . $key;
+			$customizer->add_setting( $id, array(
+				'default'           => $default,
+				'sanitize_callback' => $sanitizers[ $type ],
+			) );
+
+			$args = array( 'label' => $label, 'section' => $section_id );
+			if ( 'color' === $type ) {
+				$customizer->add_control( new WP_Customize_Color_Control( $customizer, $id, $args ) );
+			} elseif ( 'image' === $type ) {
+				$args['mime_type'] = 'image';
+				$customizer->add_control( new WP_Customize_Media_Control( $customizer, $id, $args ) );
+			} else {
+				$args['type'] = 'text';
+				if ( 'link' === $type ) {
+					$args['description'] = __( 'Use a URL, a site-relative path, or a section link such as /#quote. Clear the field to hide the link.', 'haohaomandarin' );
+				}
+				$customizer->add_control( $id, $args );
+			}
+		}
+	}
+} );
+
+function haohaomandarin_quote_link( $label, $url, $class ) {
+	$url = esc_url( $url );
+	if ( '' !== $label && '' !== $url ) {
+		printf( '<a class="%s" href="%s">%s</a>', esc_attr( $class ), $url, esc_html( $label ) );
+	}
+}
 
 function haohaomandarin_navigation( $location, $instance ) {
 	if ( has_nav_menu( $location ) ) {

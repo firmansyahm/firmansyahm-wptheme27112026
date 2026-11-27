@@ -8,6 +8,7 @@
 <body <?php body_class( 'hh-site' ); ?>>
 <?php wp_body_open(); ?>
 <a class="hh-skip-link" href="#main-content"><?php esc_html_e( 'Skip to content', 'haohaomandarin' ); ?></a>
+<?php $header = haohaomandarin_chrome_values( 'header' ); ?>
 <header class="hh-header">
 	<div class="hh-header-inner">
 		<div class="hh-brand">
@@ -18,13 +19,13 @@
 			<nav class="hh-menu-large" aria-label="<?php esc_attr_e( 'Primary menu', 'haohaomandarin' ); ?>">
 				<?php haohaomandarin_navigation( 'primary', 'hh-primary-desktop' ); ?>
 			</nav>
-			<a class="hh-nav-cta" href="<?php echo esc_url( home_url( '/#quote' ) ); ?>"><?php esc_html_e( 'Get a quote', 'haohaomandarin' ); ?></a>
+			<?php haohaomandarin_quote_link( $header['quote_label'], $header['quote_url'], 'hh-nav-cta' ); ?>
 			<details class="hh-menu-small">
 				<summary><?php esc_html_e( 'Menu', 'haohaomandarin' ); ?></summary>
 				<nav aria-label="<?php esc_attr_e( 'Primary menu', 'haohaomandarin' ); ?>">
 					<?php haohaomandarin_navigation( 'primary', 'hh-primary-mobile' ); ?>
 				</nav>
-				<a class="hh-nav-cta" href="<?php echo esc_url( home_url( '/#quote' ) ); ?>"><?php esc_html_e( 'Get a quote', 'haohaomandarin' ); ?></a>
+				<?php haohaomandarin_quote_link( $header['quote_label'], $header['quote_url'], 'hh-nav-cta' ); ?>
 			</details>
 		</div>
 	</div>
