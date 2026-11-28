@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/inc/portfolio.php';
 require_once __DIR__ . '/inc/services.php';
+require_once __DIR__ . '/inc/about.php';
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'haohaomandarin', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
@@ -217,6 +218,9 @@ function haohaomandarin_navigation( $location, $instance ) {
 		if ( 'services' === $anchor ) {
 			$url = haohaomandarin_services_url();
 		}
+		if ( 'about' === $anchor && $about = haohaomandarin_get_about_page() ) {
+			$url = get_permalink( $about );
+		}
 		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
 	}
 	echo '</ul>';
@@ -279,6 +283,10 @@ function haohaomandarin_setup_homepage() {
 	$services = haohaomandarin_setup_services_page();
 	if ( is_wp_error( $services ) ) {
 		return $services;
+	}
+	$about = haohaomandarin_setup_about_page();
+	if ( is_wp_error( $about ) ) {
+		return $about;
 	}
 
 	$starter = get_post( (int) get_option( 'haohaomandarin_starter_page' ) );
