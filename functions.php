@@ -8,9 +8,11 @@
 require_once __DIR__ . '/inc/portfolio.php';
 require_once __DIR__ . '/inc/services.php';
 require_once __DIR__ . '/inc/about.php';
+require_once __DIR__ . '/inc/editor-blocks.php';
+require_once __DIR__ . '/inc/quote-requests.php';
+require_once __DIR__ . '/inc/reference-setup.php';
 
-add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'haohaomandarin', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+function haohaomandarin_global_style_declarations() {
 	$declarations = array();
 	foreach ( array_keys( haohaomandarin_colors() ) as $slug ) {
 		$value = sanitize_hex_color( get_theme_mod( 'hh_color_' . $slug, '' ) );
@@ -23,6 +25,18 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( isset( $fonts[ $font ] ) ) {
 		$declarations[] = '--hh-body-font:' . $fonts[ $font ];
 	}
+	return $declarations;
+}
+
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'haohaomandarin', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	wp_enqueue_style( 'hh-reference', get_theme_file_uri( 'assets/reference.css' ), array( 'haohaomandarin' ), wp_get_theme()->get( 'Version' ) );
+	wp_enqueue_script( 'hh-mobile-menu', get_theme_file_uri( 'assets/mobile-menu.js' ), array(), wp_get_theme()->get( 'Version' ), true );
+	if ( is_front_page() ) {
+		wp_enqueue_script( 'hh-process-typing', get_theme_file_uri( 'assets/process-typing.js' ), array(), wp_get_theme()->get( 'Version' ), true );
+		wp_enqueue_script( 'hh-project-navigation', get_theme_file_uri( 'assets/project-navigation.js' ), array(), wp_get_theme()->get( 'Version' ), true );
+	}
+	$declarations = haohaomandarin_global_style_declarations();
 	foreach ( haohaomandarin_chrome_settings() as $section => $settings ) {
 		foreach ( $settings as $key => list( , $type ) ) {
 			$property = '--hh-' . str_replace( '_', '-', $section . '_' . $key );
@@ -45,14 +59,25 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_add_inline_style( 'haohaomandarin', 'body.hh-site{' . implode( ';', $declarations ) . '}' );
 } );
 
+add_filter( 'block_editor_settings_all', function ( $settings ) {
+	$settings['styles'][] = array(
+		'css' => '.editor-styles-wrapper{' .
+			implode( ';', haohaomandarin_global_style_declarations() ) .
+			';background-color:var(--wp--preset--color--background);color:var(--wp--preset--color--foreground);font-family:var(--hh-body-font,var(--wp--preset--font-family--body));}',
+	);
+	return $settings;
+} );
+
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'custom-logo', array( 'flex-width' => true, 'flex-height' => true ) );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'align-wide' );
-	add_editor_style( 'style.css' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( array( 'style.css', 'assets/reference.css' ) );
 	register_nav_menus( array(
+		'footer_services' => __( 'Footer services', 'haohaomandarin' ),
 		'primary' => __( 'Primary menu', 'haohaomandarin' ),
 		'footer'  => __( 'Footer menu', 'haohaomandarin' ),
 	) );
@@ -60,16 +85,16 @@ add_action( 'after_setup_theme', function () {
 
 function haohaomandarin_colors() {
 	return array(
-		'background' => array( __( 'Background', 'haohaomandarin' ), '#050907' ),
-		'foreground' => array( __( 'Text', 'haohaomandarin' ), '#f3faf5' ),
-		'accent'     => array( __( 'Accent', 'haohaomandarin' ), '#7bf94b' ),
-		'cyan'       => array( __( 'Secondary accent', 'haohaomandarin' ), '#64deeb' ),
+		'background' => array( __( 'Background', 'haohaomandarin' ), '#000000' ),
+		'foreground' => array( __( 'Text', 'haohaomandarin' ), '#f7faf8' ),
+		'accent'     => array( __( 'Accent', 'haohaomandarin' ), '#43f540' ),
+		'cyan'       => array( __( 'Secondary accent', 'haohaomandarin' ), '#48e6eb' ),
 	);
 }
 
 function haohaomandarin_fonts() {
 	return array(
-		'system' => 'system-ui, sans-serif',
+		'system' => '"HH Barlow Semi", Arial, sans-serif',
 		'serif'  => 'Georgia, serif',
 		'mono'   => 'ui-monospace, Consolas, monospace',
 	);
@@ -101,7 +126,7 @@ add_action( 'customize_register', function ( $customizer ) {
 		'section' => 'hh_styles',
 		'type'    => 'select',
 		'choices' => array(
-			'system' => __( 'System sans-serif', 'haohaomandarin' ),
+			'system' => __( 'Barlow Semi Condensed', 'haohaomandarin' ),
 			'serif'  => __( 'Georgia', 'haohaomandarin' ),
 			'mono'   => __( 'Monospace', 'haohaomandarin' ),
 		),
@@ -109,11 +134,12 @@ add_action( 'customize_register', function ( $customizer ) {
 } );
 
 function haohaomandarin_chrome_settings() {
-	return array(
+	$settings = array(
 		'header' => array(
 			'background'       => array( __( 'Background color', 'haohaomandarin' ), 'color', '' ),
 			'background_image' => array( __( 'Background image', 'haohaomandarin' ), 'image', 0 ),
 			'quote_label'      => array( __( 'Quote button label', 'haohaomandarin' ), 'text', __( 'Get a quote', 'haohaomandarin' ) ),
+			'whatsapp'         => array( __( 'WhatsApp URL', 'haohaomandarin' ), 'link', '' ),
 			'quote_url'        => array( __( 'Quote button link', 'haohaomandarin' ), 'link', home_url( '/#quote' ) ),
 			'quote_color'      => array( __( 'Quote button background color', 'haohaomandarin' ), 'color', '' ),
 			'quote_text'       => array( __( 'Quote button text color', 'haohaomandarin' ), 'color', '' ),
@@ -121,13 +147,22 @@ function haohaomandarin_chrome_settings() {
 		'footer' => array(
 			'background'       => array( __( 'Background color', 'haohaomandarin' ), 'color', '' ),
 			'background_image' => array( __( 'Background image', 'haohaomandarin' ), 'image', 0 ),
-			'menu_heading'     => array( __( 'Footer menu heading', 'haohaomandarin' ), 'text', __( 'Explore', 'haohaomandarin' ) ),
-			'quote_heading'    => array( __( 'Quote section heading', 'haohaomandarin' ), 'text', __( 'Work with us', 'haohaomandarin' ) ),
-			'quote_label'      => array( __( 'Quote link label', 'haohaomandarin' ), 'text', __( 'Request a quote', 'haohaomandarin' ) ),
+			'menu_heading'     => array( __( 'Footer menu heading', 'haohaomandarin' ), 'text', __( 'Quick links', 'haohaomandarin' ) ),
+			'quote_heading'    => array( __( 'Quote section heading', 'haohaomandarin' ), 'text', __( 'Contact us', 'haohaomandarin' ) ),
+			'quote_label'      => array( __( 'Quote link label', 'haohaomandarin' ), 'text', '' ),
 			'quote_url'        => array( __( 'Quote link destination', 'haohaomandarin' ), 'link', home_url( '/#quote' ) ),
 			'quote_color'      => array( __( 'Quote link color', 'haohaomandarin' ), 'color', '' ),
 		),
 	);
+	foreach ( array( 'Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'WhatsApp' ) as $network ) {
+		$settings['footer'][ strtolower( $network ) ] = array( $network . ' URL', 'link', '' );
+	}
+	foreach ( array( 'email' => 'Email', 'phone' => 'Phone', 'address' => 'Address', 'hours' => 'Opening hours' ) as $key => $label ) {
+		$settings['footer'][ $key ] = array( $label, 'text', '' );
+	}
+	$settings['footer']['intro'] = array( __( 'Introduction', 'haohaomandarin' ), 'text', 'We design, build and grow digital products that create real business impact.' );
+	$settings['footer']['services_heading'] = array( __( 'Services heading', 'haohaomandarin' ), 'text', 'Our services' );
+	return $settings;
 }
 
 function haohaomandarin_chrome_values( $section ) {
@@ -207,14 +242,16 @@ function haohaomandarin_navigation( $location, $instance ) {
 		'services'  => __( 'Services', 'haohaomandarin' ),
 		'portfolio' => __( 'Portfolio', 'haohaomandarin' ),
 		'pricing'   => __( 'Pricing', 'haohaomandarin' ),
-		'about'     => __( 'About', 'haohaomandarin' ),
+		'about'     => __( 'About Us', 'haohaomandarin' ),
+		'blog'      => __( 'Blog', 'haohaomandarin' ),
+		'contact'   => __( 'Contact', 'haohaomandarin' ),
 	);
-	if ( 'footer' === $location ) {
-		unset( $links[''], $links['about'] );
-	}
 	echo '<ul class="hh-nav-list">';
 	foreach ( $links as $anchor => $label ) {
 		$url = 'portfolio' === $anchor ? haohaomandarin_portfolio_url() : home_url( $anchor ? '/#' . $anchor : '/' );
+		if ( in_array( $anchor, array( 'blog', 'contact' ), true ) ) {
+			$url = haohaomandarin_page_url( $anchor );
+		}
 		if ( 'services' === $anchor ) {
 			$url = haohaomandarin_services_url();
 		}
@@ -276,6 +313,10 @@ function haohaomandarin_setup_screen() {
 }
 
 function haohaomandarin_setup_homepage() {
+	$reference = haohaomandarin_setup_reference();
+	if ( is_wp_error( $reference ) ) {
+		return $reference;
+	}
 	$portfolio = haohaomandarin_setup_portfolio_page();
 	if ( is_wp_error( $portfolio ) ) {
 		return $portfolio;
@@ -284,6 +325,10 @@ function haohaomandarin_setup_homepage() {
 	if ( is_wp_error( $services ) ) {
 		return $services;
 	}
+	$services_upgrade = haohaomandarin_upgrade_editor_page( $services );
+	if ( is_wp_error( $services_upgrade ) ) {
+		return $services_upgrade;
+	}
 	$about = haohaomandarin_setup_about_page();
 	if ( is_wp_error( $about ) ) {
 		return $about;
@@ -291,7 +336,10 @@ function haohaomandarin_setup_homepage() {
 
 	$starter = get_post( (int) get_option( 'haohaomandarin_starter_page' ) );
 	if ( $starter && 'page' === $starter->post_type && 'publish' === $starter->post_status ) {
-		$page_id = $starter->ID;
+		$page_id = haohaomandarin_upgrade_editor_page( $starter->ID );
+		if ( is_wp_error( $page_id ) ) {
+			return $page_id;
+		}
 	} else {
 		ob_start();
 		require get_theme_file_path( 'patterns/landing.php' );
@@ -326,52 +374,60 @@ add_action( 'admin_post_haohaomandarin_setup', function () {
 	exit;
 } );
 
-add_shortcode( 'haohaomandarin_quote', function ( $attributes ) {
-	$labels = shortcode_atts(
-		array(
-			'name'     => 'Name',
-			'email'    => 'Email',
-			'project'  => 'Project type',
-			'options'  => 'Website|Online store|Web application|Other',
-			'goals'    => 'What are your goals? (optional)',
-			'message'  => 'Message',
-			'button'   => 'Request my free quote',
-			'sent'     => 'Thanks. Your quote request has been sent.',
-			'error'    => 'Your request could not be sent. Please try again.',
-		),
-		$attributes,
-		'haohaomandarin_quote'
+function haohaomandarin_quote_defaults() {
+	return array(
+		'name'        => __( 'Name *', 'haohaomandarin' ),
+		'email'       => __( 'Email *', 'haohaomandarin' ),
+		'project'     => __( 'Project type *', 'haohaomandarin' ),
+		'name_hint' => __( 'Your name', 'haohaomandarin' ),
+		'email_hint' => __( 'Your email', 'haohaomandarin' ),
+		'goals_hint' => __( 'e.g. build a new website, redesign, scale, etc.', 'haohaomandarin' ),
+		'message_hint' => __( 'Tell us a bit more about your requirements…', 'haohaomandarin' ),
+		'placeholder' => __( 'Select a project type', 'haohaomandarin' ),
+		'options'     => __( 'Website|Online store|Web application|Other', 'haohaomandarin' ),
+		'goals'       => __( 'What are your goals? (optional)', 'haohaomandarin' ),
+		'message'     => __( 'Message', 'haohaomandarin' ),
+		'button'      => __( 'Yes, I Want My Free Quote →', 'haohaomandarin' ),
+		'sent'        => __( 'Thanks. Your quote request has been sent.', 'haohaomandarin' ),
+		'received'    => __( 'Thanks. We received your quote request.', 'haohaomandarin' ),
+		'error'       => __( 'Your request could not be sent. Please try again.', 'haohaomandarin' ),
 	);
+}
+
+function haohaomandarin_render_quote( $attributes ) {
+	$labels  = shortcode_atts( haohaomandarin_quote_defaults(), $attributes, 'haohaomandarin_quote' );
 	$status  = isset( $_GET['hh_quote'] ) && is_string( $_GET['hh_quote'] ) ? sanitize_key( wp_unslash( $_GET['hh_quote'] ) ) : '';
 	$page_id = get_queried_object_id();
 
 	ob_start();
 	?>
-	<?php if ( in_array( $status, array( 'sent', 'error' ), true ) ) : ?>
+	<?php if ( in_array( $status, array( 'sent', 'received', 'error' ), true ) ) : ?>
 		<p class="hh-form-status" role="status"><?php echo esc_html( $labels[ $status ] ); ?></p>
 	<?php endif; ?>
 	<form class="hh-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 		<input type="hidden" name="action" value="haohaomandarin_quote">
 		<input type="hidden" name="page_id" value="<?php echo esc_attr( $page_id ); ?>">
 		<?php wp_nonce_field( 'haohaomandarin_quote_' . $page_id, '_hh_nonce', false ); ?>
-		<label><?php echo esc_html( $labels['name'] ); ?><input name="name" autocomplete="name" maxlength="120" required></label>
-		<label><?php echo esc_html( $labels['email'] ); ?><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+		<label><?php echo esc_html( $labels['name'] ); ?><input name="name" placeholder="<?php echo esc_attr( $labels['name_hint'] ); ?>" autocomplete="name" maxlength="120" required></label>
+		<label><?php echo esc_html( $labels['email'] ); ?><input name="email" placeholder="<?php echo esc_attr( $labels['email_hint'] ); ?>" type="email" autocomplete="email" maxlength="254" required></label>
 		<label><?php echo esc_html( $labels['project'] ); ?>
 			<select name="project" required>
-				<option value="">Select a project type</option>
+				<option value=""><?php echo esc_html( $labels['placeholder'] ); ?></option>
 				<?php foreach ( array_filter( array_map( 'trim', explode( '|', $labels['options'] ) ) ) as $option ) : ?>
 					<option value="<?php echo esc_attr( $option ); ?>"><?php echo esc_html( $option ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</label>
-		<label><?php echo esc_html( $labels['goals'] ); ?><input name="goals" maxlength="300"></label>
-		<label><?php echo esc_html( $labels['message'] ); ?><textarea name="message" maxlength="4000" required></textarea></label>
+		<label><?php echo esc_html( $labels['goals'] ); ?><input name="goals" placeholder="<?php echo esc_attr( $labels['goals_hint'] ); ?>" maxlength="300"></label>
+		<label><?php echo esc_html( $labels['message'] ); ?><textarea name="message" placeholder="<?php echo esc_attr( $labels['message_hint'] ); ?>" maxlength="4000" required></textarea></label>
 		<label class="hh-form-trap" aria-hidden="true">Leave blank<input name="company_url" tabindex="-1" autocomplete="off"></label>
 		<button class="wp-element-button" type="submit"><?php echo esc_html( $labels['button'] ); ?></button>
 	</form>
 	<?php
 	return ob_get_clean();
-} );
+}
+
+add_shortcode( 'haohaomandarin_quote', 'haohaomandarin_render_quote' );
 
 function haohaomandarin_process_quote() {
 	$raw_field = static function ( $key, $limit ) {
@@ -384,17 +440,15 @@ function haohaomandarin_process_quote() {
 	$return  = 'publish' === get_post_status( $page_id ) ? get_permalink( $page_id ) : home_url( '/' );
 	$status  = 'error';
 	if ( wp_verify_nonce( $raw_field( '_hh_nonce', 20 ), 'haohaomandarin_quote_' . $page_id ) ) {
-		$name    = sanitize_text_field( $raw_field( 'name', 480 ) );
-		$email   = sanitize_email( $raw_field( 'email', 254 ) );
-		$project = sanitize_text_field( $raw_field( 'project', 480 ) );
-		$goals   = sanitize_text_field( $raw_field( 'goals', 1200 ) );
-		$message = sanitize_textarea_field( $raw_field( 'message', 16000 ) );
-
-		if ( $name && is_email( $email ) && $project && $message && '' === $raw_field( 'company_url', 1 ) ) {
-			$body = "Name: {$name}\nEmail: {$email}\nProject: {$project}\nGoals: {$goals}\n\n{$message}";
-			if ( wp_mail( get_option( 'admin_email' ), 'Website quote request', $body, array( "Reply-To: {$email}" ) ) ) {
-				$status = 'sent';
-			}
+		$request = array(
+			'name'    => sanitize_text_field( $raw_field( 'name', 480 ) ),
+			'email'   => sanitize_email( $raw_field( 'email', 254 ) ),
+			'project' => sanitize_text_field( $raw_field( 'project', 480 ) ),
+			'goals'   => sanitize_text_field( $raw_field( 'goals', 1200 ) ),
+			'message' => sanitize_textarea_field( $raw_field( 'message', 16000 ) ),
+		);
+		if ( $request['name'] && is_email( $request['email'] ) && $request['project'] && $request['message'] && '' === $raw_field( 'company_url', 1 ) ) {
+			$status = haohaomandarin_record_and_mail_quote( $request );
 		}
 	}
 	wp_safe_redirect( add_query_arg( 'hh_quote', $status, $return ) . '#quote', 303 );

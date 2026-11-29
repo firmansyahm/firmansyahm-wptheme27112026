@@ -1,7 +1,7 @@
 /*
 Theme Name: HaoHaoMandarin
 Description: A dark, editable classic theme for a digital agency landing page.
-Version: 1.6.0
+Version: 1.8.16
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: haohaomandarin
@@ -97,6 +97,7 @@ body.hh-site {
 .hh-service-grid :is(h2, h3) a:hover { text-decoration: underline; }
 .hh-service-grid .hh-card:is(:hover, :focus-within) { border-color: var(--wp--preset--color--cyan); }
 .hh-services-empty { text-align: center; }
+.hh-editor-preview { pointer-events: none; }
 .hh-price strong { color: var(--wp--preset--color--accent); font-size: 1.7rem; }
 .hh-quote { position: relative; background-color: var(--wp--preset--color--background); }
 .hh-quote h2 { margin-block: .25rem; }
@@ -259,9 +260,7 @@ body.hh-site {
 
 @media (max-width: 820px) {
   .hh-header-inner { flex-wrap: wrap; }
-  .hh-menu-large, .hh-nav-wrap > .hh-nav-cta { display: none; }
+  .hh-menu-large { display: none; }
   .hh-menu-small { display: block; }
-  .hh-menu-small[open] { width: 100%; }
   .hh-menu-small[open] .hh-nav-list { display: grid; margin-block: 1rem; }
-  .hh-header-inner:has(.hh-menu-small[open]) .hh-nav-wrap { width: 100%; }
 }

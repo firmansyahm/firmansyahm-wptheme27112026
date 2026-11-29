@@ -66,7 +66,7 @@ function haohaomandarin_setup_services_page() {
 
 	$content = '<!-- wp:paragraph --><p>' .
 		esc_html__( 'Explore our services for planning, building and launching websites and digital products.', 'haohaomandarin' ) .
-		"</p><!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[haohaomandarin_services layout=\"listing\"]\n<!-- /wp:shortcode -->";
+		"</p><!-- /wp:paragraph -->\n\n<!-- wp:haohaomandarin/services {\"layout\":\"listing\"} /-->";
 
 	$page_id = wp_insert_post( array(
 		'post_title'   => __( 'Services', 'haohaomandarin' ),
@@ -90,7 +90,7 @@ add_filter( 'page_template', function ( $template ) {
 		: $template;
 } );
 
-add_shortcode( 'haohaomandarin_services', function ( $attributes ) {
+function haohaomandarin_render_services( $attributes ) {
 	$attributes = shortcode_atts( array( 'layout' => 'home' ), $attributes, 'haohaomandarin_services' );
 	$listing    = 'listing' === $attributes['layout'];
 	$query      = new WP_Query( array(
@@ -112,11 +112,13 @@ add_shortcode( 'haohaomandarin_services', function ( $attributes ) {
 		<?php foreach ( $query->posts as $service ) : ?>
 			<li class="hh-card">
 				<?php $icon = get_post_meta( $service->ID, '_hh_service_icon', true ); ?>
-				<?php if ( '' !== $icon ) : ?>
+				<?php if ( has_post_thumbnail( $service ) ) : ?>
+					<?php echo get_the_post_thumbnail( $service, 'medium', array( 'class' => 'hh-service-icon', 'sizes' => '52px', 'alt' => '' ) ); ?>
+				<?php elseif ( '' !== $icon ) : ?>
 					<p class="hh-symbol" aria-hidden="true"><?php echo esc_html( $icon ); ?></p>
 				<?php endif; ?>
 				<<?php echo $heading; ?>><a href="<?php echo esc_url( get_permalink( $service ) ); ?>"><?php echo esc_html( get_the_title( $service ) ); ?></a></<?php echo $heading; ?>>
-				<?php $excerpt = get_the_excerpt( $service ); ?>
+				<?php $excerpt = $listing ? get_the_excerpt( $service ) : $service->post_excerpt; ?>
 				<?php if ( '' !== $excerpt ) : ?>
 					<p><?php echo esc_html( wp_strip_all_tags( $excerpt ) ); ?></p>
 				<?php endif; ?>
@@ -125,7 +127,9 @@ add_shortcode( 'haohaomandarin_services', function ( $attributes ) {
 	</ul>
 	<?php
 	return ob_get_clean();
-} );
+}
+
+add_shortcode( 'haohaomandarin_services', 'haohaomandarin_render_services' );
 
 add_action( 'admin_post_haohaomandarin_setup_services', function () {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {

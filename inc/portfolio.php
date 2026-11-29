@@ -24,8 +24,9 @@ add_action( 'init', function () {
 		'show_in_rest' => true,
 		'menu_icon'    => 'dashicons-portfolio',
 		'has_archive'  => false,
+		'taxonomies'   => array( 'post_tag' ),
 		'rewrite'      => array( 'slug' => 'portfolio', 'with_front' => false ),
-		'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+		'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
 	) );
 } );
 
@@ -42,11 +43,11 @@ function haohaomandarin_portfolio_grid( $listing = false ) {
 		'className' => 'hh-portfolio',
 		'query'     => array(
 			'postType' => 'hh_portfolio',
-			'perPage'  => $listing ? 9 : 3,
+			'perPage'  => $listing ? 9 : 10,
 			'pages'    => 0,
 			'offset'   => 0,
-			'order'    => 'desc',
-			'orderBy'  => 'date',
+			'order'    => $listing ? 'desc' : 'asc',
+			'orderBy'  => $listing ? 'date' : 'menu_order',
 			'inherit'  => false,
 		),
 	);
@@ -57,8 +58,15 @@ function haohaomandarin_portfolio_grid( $listing = false ) {
 <div class="wp-block-query hh-portfolio">
 <!-- wp:post-template {"className":"hh-project-grid"} -->
 <!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large"} /-->
+<?php if ( ! $listing ) : ?>
+<!-- wp:post-terms {"term":"post_tag"} /-->
+<?php endif; ?>
 <!-- wp:post-title <?php echo serialize_block_attributes( array( 'level' => $listing ? 2 : 3, 'isLink' => true ) ); ?> /-->
+<?php if ( $listing ) : ?>
 <!-- wp:post-excerpt {"excerptLength":27} /-->
+<?php else : ?>
+<!-- wp:post-excerpt {"excerptLength":14} /-->
+<?php endif; ?>
 <!-- /wp:post-template -->
 <?php if ( $listing ) : ?>
 <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
@@ -125,14 +133,16 @@ add_filter( 'page_template', function ( $template ) {
 	return $template;
 } );
 
-add_shortcode( 'haohaomandarin_portfolio_link', function ( $attributes ) {
+function haohaomandarin_render_portfolio_link( $attributes ) {
 	$attributes = shortcode_atts( array( 'label' => __( 'View all projects', 'haohaomandarin' ) ), $attributes );
 	return sprintf(
 		'<p class="hh-portfolio-all"><a class="wp-element-button" href="%s">%s</a></p>',
 		esc_url( haohaomandarin_portfolio_url() ),
 		esc_html( $attributes['label'] )
 	);
-} );
+}
+
+add_shortcode( 'haohaomandarin_portfolio_link', 'haohaomandarin_render_portfolio_link' );
 
 add_action( 'admin_post_haohaomandarin_setup_portfolio', function () {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {

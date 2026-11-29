@@ -3,165 +3,149 @@
  * Title: Agency landing page
  * Slug: haohaomandarin/landing
  * Categories: featured
- * Description: An editable landing page with services, packages, project examples and a quote form.
- * Inserter: yes
- *
- * @package HaoHaoMandarin
+ * Description: Editable agency landing page based on the supplied design.
  */
-
 defined( 'ABSPATH' ) || exit;
-$asset_url = static function ( $filename ) {
-	return esc_url( set_url_scheme( get_theme_file_uri( 'assets/' . $filename ), wp_parse_url( home_url(), PHP_URL_SCHEME ) ) );
-};
 ?>
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-hero","align":"full","tagName":"section","style":{"background":{"backgroundImage":{"url":"<?php echo $asset_url( 'hero-grid.webp' ); ?>"},"backgroundPosition":"center center","backgroundSize":"cover"}}} -->
-<section class="wp-block-group alignfull hh-hero">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-hero-inner","align":"wide"} -->
-<div class="wp-block-group alignwide hh-hero-inner">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-hero-copy"} -->
-<div class="wp-block-group hh-hero-copy">
-<!-- wp:paragraph {"className":"hh-kicker"} -->
-<p class="hh-kicker">Digital business partner</p>
+<!-- wp:group {"className":"ref-home","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-home">
+<!-- wp:group {"className":"ref-hero","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-hero">
+<!-- wp:group {"className":"ref-pitch","layout":{"type":"default"},"style":{"background":{"backgroundImage":{"url":"<?php echo esc_url( get_theme_file_uri( 'assets/reference/hero-horizon.webp' ) ); ?>"},"backgroundSize":"cover","backgroundPosition":"center"}}} -->
+<div class="wp-block-group ref-pitch">
+<!-- wp:paragraph {"className":"ref-kicker"} -->
+<p class="ref-kicker">Digital business partner</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">WE <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">BUILD,</mark> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-cyan-color">SHIP</mark> AND GROW YOUR DIGITAL BUSINESS</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>From a first idea to a live product, we design, develop and launch websites, stores and web applications.</p>
+<p>End-to-end digital solutions, product engineering and growth support to help you build, ship and scale faster. We turn ideas into reliable, scalable products with a strong focus on performance, quality and long-term business impact.</p>
 <!-- /wp:paragraph -->
 <!-- wp:list -->
 <ul class="wp-block-list">
 <!-- wp:list-item -->
-<li>Bring your product idea to market</li>
+<li>Turn ideas into digital products, faster and smarter</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Build on a maintainable foundation</li>
+<li>Build, ship and scale with a reliable tech partner</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Improve with real user feedback</li>
+<li>Grow your business with data-driven results</li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#pricing">Explore packages</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#pricing">Get a package now</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#quote">Talk to us</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( haohaomandarin_page_url( 'contact' ) ); ?>">Talk to us instead</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-quote","anchor":"quote"} -->
-<div id="quote" class="wp-block-group hh-quote">
-<!-- wp:paragraph {"className":"hh-kicker"} -->
-<p class="hh-kicker">Start a project</p>
+<!-- wp:group {"className":"ref-quote","layout":{"type":"default"},"anchor":"quote"} -->
+<div id="quote" class="wp-block-group ref-quote">
+<!-- wp:paragraph {"className":"ref-kicker"} -->
+<p class="ref-kicker">Start a project</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Get Your Free Quote</h2>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"className":"ref-quote-intro"} -->
+<p class="ref-quote-intro">Tell us about your project and get a quick, no-obligation quote.</p>
+<!-- /wp:paragraph -->
+<!-- wp:haohaomandarin/quote /-->
+<!-- wp:paragraph {"className":"ref-quote-note"} -->
+<p class="ref-quote-note">We’ll get back to you shortly with a custom quote.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ref-services","layout":{"type":"default"},"anchor":"services"} -->
+<div id="services" class="wp-block-group ref-services">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">End-to-end <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">builds</mark>, not just design files</h2>
+<!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Tell us what you have in mind and we’ll follow up about scope and timing.</p>
+<p>From strategy and design to development, deployment and growth — we cover the entire product journey.</p>
 <!-- /wp:paragraph -->
-<!-- wp:shortcode -->
-[haohaomandarin_quote]
-<!-- /wp:shortcode -->
+<!-- wp:haohaomandarin/services /-->
 </div>
 <!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section","align":"full","anchor":"services","tagName":"section"} -->
-<section id="services" class="wp-block-group alignfull hh-section">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">End-to-end <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">builds</mark>, not just design files</h2>
+<!-- wp:group {"className":"ref-process","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-process">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From first message to <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">live site</mark></h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"hh-intro","align":"center"} -->
-<p class="has-text-align-center hh-intro">From strategy and design to development, deployment and support.</p>
-<!-- /wp:paragraph -->
-<!-- wp:shortcode -->
-[haohaomandarin_services]
-<!-- /wp:shortcode -->
-</div>
-<!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section","align":"full","anchor":"process","tagName":"section"} -->
-<section id="process" class="wp-block-group alignfull hh-section">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">From first message to <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">live site</mark></h2>
-<!-- /wp:heading -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-five"} -->
-<div class="wp-block-group hh-grid hh-grid-five">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◎</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-steps","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-steps">
+<!-- wp:group {"className":"ref-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/step-1.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Discovery</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We discuss your goals, audience and requirements.</p>
+<p>We learn about your goals, users and requirements.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▤</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/step-2.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Scope & Plan</h3>
+<h3 class="wp-block-heading">Solution &amp; Plan</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We agree on deliverables, priorities and timing.</p>
+<p>We outline the right approach, scope and timeline for your project.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">✦</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/step-3.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Design</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We map the experience and review the visual direction.</p>
+<p>We create user-focused, modern and scalable designs for your product.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">⌘</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/step-4.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Build & Test</h3>
+<h3 class="wp-block-heading">Build &amp; Release</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We implement the site and test the main user journeys.</p>
+<p>We develop, test and launch a reliable solution that meets your goals.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">↗</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/step-5.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Launch</h3>
+<h3 class="wp-block-heading">Launch &amp; Grow</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We deploy the site and walk you through handover.</p>
+<p>We help you go live smoothly and support your growth over time.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -169,94 +153,88 @@ $asset_url = static function ( $filename ) {
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section","align":"full","tagName":"section"} -->
-<section class="wp-block-group alignfull hh-section">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-panel"} -->
-<div class="wp-block-group hh-panel">
-<!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">Built for businesses that need <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">results</mark></h2>
+<!-- wp:group {"className":"ref-industries","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-industries">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Built for businesses that need <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">results,</mark> not just a website</h2>
 <!-- /wp:heading -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-six"} -->
-<div class="wp-block-group hh-grid hh-grid-six">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◈</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icons","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icons">
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/industry-1.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Commerce</h3>
+<h3 class="wp-block-heading">E-commerce</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Product catalogs and checkout.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Product catalogs and checkout flows.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▥</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/industry-2.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Professional Services</h3>
+<h3 class="wp-block-heading">Finance &amp; Banking</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Service pages and lead enquiries.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Customer portals and finance dashboards.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">♡</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/industry-3.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Health & Wellness</h3>
+<h3 class="wp-block-heading">Healthcare &amp; Wellness</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Service information and booking journeys.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Appointment and patient intake tools.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▤</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/industry-4.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Education</h3>
+<h3 class="wp-block-heading">Education &amp; Learning</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Course catalogs and enrolment journeys.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Course sites and learning platforms.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◇</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/industry-5.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Hospitality</h3>
+<h3 class="wp-block-heading">Travel &amp; Hospitality</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Property pages and booking enquiries.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Booking and guest enquiry tools.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">⌘</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/industry-6.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Operations</h3>
+<h3 class="wp-block-heading">Industry &amp; Operations</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Internal portals and workflows.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Internal workflows and reporting.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -264,80 +242,64 @@ $asset_url = static function ( $filename ) {
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section","align":"full","anchor":"pricing","tagName":"section"} -->
-<section id="pricing" class="wp-block-group alignfull hh-section">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:paragraph {"className":"hh-kicker"} -->
-<p class="hh-kicker">Packages</p>
+<!-- wp:group {"className":"ref-pricing","layout":{"type":"default"},"anchor":"pricing"} -->
+<div id="pricing" class="wp-block-group ref-pricing">
+<!-- wp:group {"className":"ref-pricing-head","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-pricing-head">
+<!-- wp:group {"className":"ref-pricing-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-pricing-copy">
+<!-- wp:paragraph {"className":"ref-kicker"} -->
+<p class="ref-kicker">A package</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Pick a package, or tell us <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">what you need</mark></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Choose a starting point. We confirm scope and pricing after reviewing your brief.</p>
+<p>Choose from our ready-to-go packages or share your specific requirements and we’ll recommend the best fit.</p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-two"} -->
-<div class="wp-block-group hh-grid hh-grid-two">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card hh-price"} -->
-<div class="wp-block-group hh-card hh-price">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◇</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Website Launch</h3>
-<!-- /wp:heading -->
-<!-- wp:list -->
-<ul class="wp-block-list">
-<!-- wp:list-item -->
-<li>Responsive website</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>Editable WordPress pages</li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>Launch and handover</li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#quote">Ask about Website Launch</a></div>
-<!-- /wp:button -->
-</div>
-<!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card hh-price"} -->
-<div class="wp-block-group hh-card hh-price">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">↗</p>
+<!-- wp:group {"className":"ref-recommend","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-recommend">
+<!-- wp:paragraph -->
+<p>Not sure which package is right for you?</p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( haohaomandarin_page_url( 'contact' ) ); ?>">Get a quick recommendation →</a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ref-packages","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-packages">
+<!-- wp:group {"className":"ref-package","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-package">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/package-1.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"className":"ref-package-details","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-package-details">
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Custom Build</h3>
+<h3 class="wp-block-heading"><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">$899</mark> <small>/ project</small></h3>
 <!-- /wp:heading -->
 <!-- wp:list -->
 <ul class="wp-block-list">
 <!-- wp:list-item -->
-<li>Custom workflows and integrations</li>
+<li>Core website setup</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Testing and deployment</li>
+<li>Modern, responsive design</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Handover documentation</li>
+<li>Essential features</li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#quote">Ask about Custom Build</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( haohaomandarin_page_url( 'contact' ) ); ?>#quote">View this package →</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -345,115 +307,148 @@ $asset_url = static function ( $filename ) {
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
+<!-- wp:group {"className":"ref-package","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-package">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/package-2.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"className":"ref-package-details","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-package-details">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">$1,999</mark> <small>/ project</small></h3>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li>Full web application solution</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Advanced features &amp; integrations</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Testing, deployment &amp; handover</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( haohaomandarin_page_url( 'contact' ) ); ?>#quote">View this package →</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
-</section>
+</div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section hh-portfolio","align":"full","anchor":"portfolio","tagName":"section"} -->
-<section id="portfolio" class="wp-block-group alignfull hh-section hh-portfolio">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">Explore <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">example projects</mark></h2>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ref-projects","layout":{"type":"default"},"anchor":"portfolio"} -->
+<div id="portfolio" class="wp-block-group ref-projects">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Some of the <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">digital products</mark> we’ve built and helped grow</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"hh-intro","align":"center"} -->
-<p class="has-text-align-center hh-intro">Concepts that illustrate what each type of build can include.</p>
-<!-- /wp:paragraph -->
 <?php echo haohaomandarin_portfolio_grid(); ?>
-<!-- wp:shortcode -->
-[haohaomandarin_portfolio_link]
-<!-- /wp:shortcode -->
 </div>
 <!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section","align":"full","anchor":"security","tagName":"section"} -->
-<section id="security" class="wp-block-group alignfull hh-section">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">How we plan for <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">data and payments</mark></h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"className":"hh-intro","align":"center"} -->
-<p class="has-text-align-center hh-intro">Security and handover requirements are scoped for each project.</p>
-<!-- /wp:paragraph -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-six"} -->
-<div class="wp-block-group hh-grid hh-grid-six">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◇</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">HTTPS</h3>
+<!-- wp:group {"className":"ref-security","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-security">
+<!-- wp:group {"className":"ref-security-head","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-security-head">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/shield.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"className":"ref-security-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-security-copy">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Your <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">data</mark> and <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">payment</mark> are handled properly</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Encrypted traffic for public pages.</p>
+<p>We follow best practices for data security, privacy and payment processing to keep your business protected.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▥</p>
-<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ref-icons","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icons">
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/security-1.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Backups</h3>
+<h3 class="wp-block-heading">SSL Encryption</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>A backup plan matched to your hosting.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Encrypted connections for visitors.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▣</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/security-2.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Payment Providers</h3>
+<h3 class="wp-block-heading">Data Backup</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Established payment integrations where needed.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Backups to support site recovery.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▤</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/security-3.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Access Controls</h3>
+<h3 class="wp-block-heading">Secure Payments</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Permissions aligned to editor and administrator roles.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Checkout through trusted providers.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◎</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/security-4.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Privacy</h3>
+<h3 class="wp-block-heading">NDA Available</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Collect the data needed for each workflow.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Confidentiality agreements on request.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">↗</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/security-5.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Monitoring</h3>
+<h3 class="wp-block-heading">Safe &amp; Reliable</h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Agree on uptime monitoring and support during handover.</p>
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Reliable hosting and release practices.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"ref-icon-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-icon-card">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/security-6.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Uptime Monitoring</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"ref-card-description"} -->
+<p class="ref-card-description">Alerts when your site is unavailable.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -461,85 +456,85 @@ $asset_url = static function ( $filename ) {
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"constrained"},"className":"hh-section","align":"full","anchor":"about","tagName":"section"} -->
-<section id="about" class="wp-block-group alignfull hh-section">
-<!-- wp:group {"layout":{"type":"default"},"align":"wide"} -->
-<div class="wp-block-group alignwide">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-about-inner"} -->
-<div class="wp-block-group hh-about-inner">
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:paragraph {"className":"hh-kicker"} -->
-<p class="hh-kicker">Our approach</p>
+<!-- wp:group {"className":"ref-proof","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-proof">
+<!-- wp:group {"className":"ref-proof-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-proof-copy">
+<!-- wp:paragraph {"className":"ref-kicker"} -->
+<p class="ref-kicker">A proven approach</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Build for <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">real traffic</mark> and everyday updates</h2>
+<h2 class="wp-block-heading">Sites we’ve built consistently <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">rank,</mark> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-cyan-color">convert,</mark> and hold up under <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">real traffic</mark></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>We consider accessibility, search and editing from the start, then test the workflows visitors and site editors use.</p>
+<p>We build with performance, SEO and real users in mind — creating fast, reliable and scalable products that get results.</p>
 <!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#quote">Discuss your project</a></div>
-<!-- /wp:button -->
-</div>
-<!-- /wp:buttons -->
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li>SEO-ready foundations</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Fast and reliable builds</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Scalable for long-term growth</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-grid hh-grid-two"} -->
-<div class="wp-block-group hh-grid hh-grid-two">
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">↗</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-metrics","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-metrics">
+<!-- wp:group {"className":"ref-metric","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-metric">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/metric-1.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Search</h3>
+<h3 class="wp-block-heading">#1</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Clear structure and metadata.</p>
+<p>Top search visibility</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◈</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-metric","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-metric">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/metric-2.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Responsive</h3>
+<h3 class="wp-block-heading">41</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Layouts across screen sizes.</p>
+<p>Countries reached</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">▤</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-metric","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-metric">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/metric-3.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Editable</h3>
+<h3 class="wp-block-heading">+156%</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Page content managed in WordPress.</p>
+<p>Average traffic growth</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"layout":{"type":"default"},"className":"hh-card"} -->
-<div class="wp-block-group hh-card">
-<!-- wp:paragraph {"className":"hh-symbol"} -->
-<p class="hh-symbol">◎</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"ref-metric","layout":{"type":"default"}} -->
+<div class="wp-block-group ref-metric">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/reference/metric-4.webp' ) ); ?>" alt=""/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Handover</h3>
+<h3 class="wp-block-heading">12</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Practical guidance for site editors.</p>
+<p>Industries served</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -548,6 +543,4 @@ $asset_url = static function ( $filename ) {
 </div>
 <!-- /wp:group -->
 </div>
-<!-- /wp:group -->
-</section>
 <!-- /wp:group -->

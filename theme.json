@@ -5,12 +5,12 @@
     "appearanceTools": true,
     "layout": {"contentSize": "760px", "wideSize": "1260px"},
     "color": {"palette": [
-      {"slug":"background","name":"Night","color":"#050907"},
+      {"slug":"background","name":"Night","color":"#000000"},
       {"slug":"surface","name":"Forest","color":"#0a1510"},
-      {"slug":"foreground","name":"White","color":"#f3faf5"},
+      {"slug":"foreground","name":"White","color":"#f7faf8"},
       {"slug":"muted","name":"Mist","color":"#a9beb2"},
-      {"slug":"accent","name":"Lime","color":"#7bf94b"},
-      {"slug":"cyan","name":"Cyan","color":"#64deeb"}
+      {"slug":"accent","name":"Lime","color":"#43f540"},
+      {"slug":"cyan","name":"Cyan","color":"#48e6eb"}
     ]},
     "typography": {"fontFamilies":[
       {"slug":"body","name":"System Sans","fontFamily":"system-ui, sans-serif"},
